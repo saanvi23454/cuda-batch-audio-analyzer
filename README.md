@@ -176,22 +176,31 @@ This run was in the Coursera GPU lab on an **NVIDIA L4** (compute capability 8.9
 | Metric | Value |
 |---|---|
 | Signals | 400 WAV files, 21.00 M samples, 1312.8 s (≈ 22 min) of audio |
-| GPU batch wall time (incl. all host↔device copies) | **22.95 ms** → 915 M samples/s, ≈ 57 000× real time |
-| CPU reference (single thread) | 3090 ms → 6.8 M samples/s |
-| Speed-up (CPU / GPU batch) | **134.6×** |
+| GPU batch wall time (incl. all host↔device copies) | **22.27 ms** → 943 M samples/s, ≈ 59 000× real time |
+| CPU reference (single thread) | 3145 ms → 6.7 M samples/s |
+| Speed-up (CPU / GPU batch) | **141.2×** |
 | GPU vs CPU verification | **400/400 PASS** |
 | Dominant frequency vs truth (tones, harmonic notes, chords) | **250/250** within half a bin |
 | Onset count vs truth (melodies) | **97/97** exact |
 | Per-signal GPU latency | 0.04–0.11 ms (grows with signal length) |
-| One-time setup (CUDA context, buffers, cuFFT plans) | 1569 ms |
+| One-time setup (CUDA context, buffers, cuFFT plans) | 925 ms |
 
 What the numbers show:
-* **The whole dataset takes less time than one CPU signal.** The full 22 minutes of audio is analyzed in 23 ms. The single-threaded CPU code needs about 3 s for the same work, mostly in the FFTs: about 82 000 frames of 1024 points each.
-* **Setup costs far more than the work itself.** Creating the CUDA context, allocating all buffers and planning cuFFT took about 70× longer than processing the whole batch. A service would pay this once and reuse it, which is why it is timed separately and the warm-up is excluded.
+* **The whole dataset takes less time than one CPU signal.** The full 22 minutes of audio is analyzed in 22 ms. The single-threaded CPU code needs about 3.1 s for the same work, mostly in the FFTs: about 82 000 frames of 1024 points each.
+* **Setup costs far more than the work itself.** Creating the CUDA context, allocating all buffers and planning cuFFT took about 40× longer than processing the whole batch. A service would pay this once and reuse it, which is why it is timed separately and the warm-up is excluded.
 * **The labels matter more than the speed-up.** The GPU matching the CPU only shows that the two implementations agree. The 250/250 and 97/97 against the true answers show that the analysis itself is right.
 * **Onsets on unlabelled signals behave as expected.** Steady tones and harmonic notes give 0–1 onsets. Noise files give several, because random noise has many small energy bursts. That is acceptable for an onset detector, but it is why only melodies are scored.
 
-The stream-scaling results (1, 2, 4 and 8 streams) are in `results/stream_scaling_log.txt` and `results/figures/stream_scaling.png`.
+### Stream scaling
+
+| Streams | GPU batch wall time | Throughput |
+|---|---|---|
+| 1 | 33.18 ms | 633 M samples/s |
+| 2 | 21.58 ms | 973 M samples/s |
+| 4 | 21.95 ms | 957 M samples/s |
+| 8 | 71.80 ms | 293 M samples/s |
+
+Going from 1 to 2 streams cuts the batch time by about a third, because copies and kernels of different signals overlap. Beyond 2 there is no further gain, and 8 streams is about 3× slower. Each signal is only about 0.06 ms of GPU work, so the GPU is already kept busy with 2 streams; my guess is that with 8 lanes the extra scheduling and host-side synchronization cost more than the overlap saves (not yet confirmed with a profiler). Logs: `results/stream_scaling_log.txt`, plot: `results/figures/stream_scaling.png`.
 
 ## Attribution
 
