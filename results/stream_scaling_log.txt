@@ -1,0 +1,16 @@
+--- streams=1 ---
+GPU 0: NVIDIA L4 (compute capability 8.9, 58 SMs, 22593 MiB)
+Signals: 400 (21.00 M samples, 1312.8 s of audio)
+GPU batch wall time (incl. all copies): 33.18 ms -> 633.1 M samples/s, 39566x real time
+--- streams=2 ---
+GPU 0: NVIDIA L4 (compute capability 8.9, 58 SMs, 22593 MiB)
+Signals: 400 (21.00 M samples, 1312.8 s of audio)
+GPU batch wall time (incl. all copies): 21.58 ms -> 973.2 M samples/s, 60824x real time
+--- streams=4 ---
+GPU 0: NVIDIA L4 (compute capability 8.9, 58 SMs, 22593 MiB)
+Signals: 400 (21.00 M samples, 1312.8 s of audio)
+GPU batch wall time (incl. all copies): 21.95 ms -> 957.0 M samples/s, 59810x real time
+--- streams=8 ---
+GPU 0: NVIDIA L4 (compute capability 8.9, 58 SMs, 22593 MiB)
+Signals: 400 (21.00 M samples, 1312.8 s of audio)
+GPU batch wall time (incl. all copies): 71.80 ms -> 292.5 M samples/s, 18283x real time

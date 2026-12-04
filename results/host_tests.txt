@@ -1,0 +1,22 @@
+./bin/host_test
+[ok  ] short signal gets one padded frame
+[ok  ] exactly one frame
+[ok  ] one hop more gives two frames
+[ok  ] 16000 samples -> 59 frames
+[ok  ] 1024-point FFT has 513 bins
+[ok  ] radix-2 FFT equals the direct DFT
+[ok  ] write WAV
+[ok  ] read WAV back: 
+[ok  ] sample rate survives
+[ok  ] samples survive
+[ok  ] 1234 Hz tone found at 1233.969310 Hz
+[ok  ] centroid of a pure tone is near its frequency
+[ok  ] zero-crossing rate of a tone is 2 f / rate
+[ok  ] RMS of a normalized sine is 1/sqrt(2)
+[ok  ] three notes give three onsets (got 3)
+[ok  ] identical results pass
+[ok  ] 1% RMS error fails
+[ok  ] valid flags parse
+[ok  ] flag values are stored
+[ok  ] non power-of-two frame is rejected
+All host tests passed.
