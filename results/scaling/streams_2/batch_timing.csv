@@ -1,0 +1,2 @@
+streams,signals,total_samples,gpu_wall_ms,gpu_msamples_per_s,cpu_ms,speedup,setup_ms
+2,400,21004494,21.5831,973.19,0,0,879.579
